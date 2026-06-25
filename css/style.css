@@ -56,6 +56,7 @@ body {
 /* Efecto hover en las tarjetas de características */
 .custom-card {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    gap: 50px;
 }
 
 .custom-card:hover {
