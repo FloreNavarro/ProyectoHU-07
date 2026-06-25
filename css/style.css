@@ -11,10 +11,22 @@ body {
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     color: #212529;
 }
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
 .navbar-fondo{
     background-color: #ffca2c;
 
 
+}
+
+.navbar-toggler {
+    border-color: rgba(0, 0, 0, 0.5) !important;
+}
+.navbar-toggler-icon {
+    filter: invert(0%) sepia(0%) saturate(100%) hue-rotate(0deg) brightness(0%) !important;
 }
  
 /* Sección Principal (Hero) con temática gastronómica */
