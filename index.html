@@ -116,62 +116,40 @@
           <div class="row g-4">
             <!-- Tarjeta 1 -->
             <div class="col-12 col-md-6 col-lg-4">
-              <!-- COMPONENTE 3: CARDS -->
-              <div
-                class="card h-100 shadow-sm border-0 text-center p-3 custom-card"
-              >
-                <div class="card-body">
-                  <div class="card-icon mb-3">
-                    <i class="bi bi-fire"></i>
-                  </div>
-                  <h5 class="card-title fw-bold text-dark">
-                    Ingredientes Primera Calidad
-                  </h5>
-                  <p class="card-text text-dark">
-                    Cocinadas en horno de barro.
-                  </p>
+              <!-- COMPONENTE 2: CARDS -->
+              <div class="row g-4">
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 text-center p-3 custom-card">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                    <div class="card-icon mb-3"><i class="bi bi-fire"></i></div>
+                    <h5 class="card-title fw-bold text-dark">Carne Suave</h5>
+                    <p class="card-text text-dark">Cocinadas en horno de barro con carne cortada a cuchillo.</p>
+                    <p class="fw-bold text-primary fs-5">$1.200 c/u</p>
                 </div>
-              </div>
+                <button class="btn btn-warning w-100 fw-bold btn-agregar" data-id="1" data-nombre="Carne Suave" data-precio="1200">
+                    <i class="bi bi-plus-lg"></i> Agregar al carrito
+                </button>
             </div>
-            <!-- Tarjeta 2 -->
-            <div class="col-12 col-md-6 col-lg-4">
-              <div
-                class="card h-100 shadow-sm border-0 text-center p-3 custom-card"
-              >
-                <div class="card-body">
-                  <div class="card-icon mb-3">
-                    <i class="bi bi-heart-fill"></i>
-                  </div>
-                  <h5 class="card-title fw-bold text-dark">
-                    Variedad de Sabores
-                  </h5>
-                  <p class="card-text text-dark">
-                    Desde las clásicas opciones hasta vegetarianas, para todos
-                    los gustos.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <!-- Tarjeta 3 -->
-            <div class="col-12 col-md-6 col-lg-4">
-              <div
-                class="card h-100 shadow-sm border-0 text-center p-3 custom-card"
-              >
-                <div class="card-body">
-                  <div class="card-icon mb-3">
-                    <i class="bi bi-truck"></i>
-                  </div>
-                  <h5 class="card-title fw-bold text-dark">Envío Rápido</h5>
-                  <p class="card-text text-dark">
-                    Reparto a domicilio rápido para asegurar que tus empanadas
-                    lleguen a la mesa como recién salidas del horno.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
-      </section>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 text-center p-3 custom-card">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                    <div class="card-icon mb-3"><i class="bi bi-heart-fill"></i></div>
+                    <h5 class="card-title fw-bold text-dark">Jamón y Queso</h5>
+                    <p class="card-text text-dark">Mucho queso mozzarella de primera calidad y jamón seleccionado.</p>
+                    <p class="fw-bold text-primary fs-5">$1.100 c/u</p>
+                </div>
+                <button class="btn btn-warning w-100 fw-bold btn-agregar" data-id="2" data-nombre="Jamón y Queso" data-precio="1100">
+                    <i class="bi bi-plus-lg"></i> Agregar al carrito
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
       <!-- SECCIÓN DE CONTACTO: FORMULARIO -->
       <section id="pedido" class="py-5">
@@ -268,23 +246,165 @@
 
     <!-- Script de validación nativa de Bootstrap -->
     <script>
-      (() => {
-        "use strict";
-        const forms = document.querySelectorAll(".needs-validation");
-        Array.from(forms).forEach((form) => {
-          form.addEventListener(
-            "submit",
-            (event) => {
-              if (!form.checkValidity()) {
-                event.preventDefault();
-                event.stopPropagation();
-              }
-              form.classList.add("was-validated");
-            },
-            false,
-          );
+    (() => {
+        'use strict'
+
+        // Estado del carrito
+        let carrito = [];
+
+        // Elementos del DOM
+        const contadorCarrito = document.getElementById('carrito-contador');
+        const contenedorItems = document.getElementById('carrito-items');
+        const totalCarrito = document.getElementById('carrito-total');
+        const formulario = document.querySelector('.needs-validation');
+
+        // 1. Escuchar clicks para agregar productos
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn-agregar') || e.target.closest('.btn-agregar')) {
+                const boton = e.target.classList.contains('btn-agregar') ? e.target : e.target.closest('.btn-agregar');
+                
+                const producto = {
+                    id: boton.dataset.id,
+                    nombre: boton.dataset.nombre,
+                    precio: parseInt(boton.dataset.precio),
+                    cantidad: 1
+                };
+
+                agregarAlCarrito(producto);
+            }
         });
-      })();
-    </script>
+
+        // 2. Función para añadir o incrementar cantidad
+        function agregarAlCarrito(productoNuevo) {
+            const existe = carrito.find(item => item.id === productoNuevo.id);
+
+            if (existe) {
+                existe.cantidad++;
+            } else {
+                carrito.push(productoNuevo);
+            }
+            actualizarInterfaz();
+        }
+
+        // 3. Función para eliminar un producto del carrito
+        window.eliminarDelCarrito = (id) => {
+            carrito = carrito.filter(item => item.id !== id.toString());
+            actualizarInterfaz();
+        };
+
+        // 4. Actualizar la vista del carrito
+        function actualizarInterfaz() {
+            // Actualizar contador del Navbar
+            const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+            contadorCarrito.textContent = totalItems;
+
+            // Limpiar contenedor
+            contenedorItems.innerHTML = '';
+
+            if (carrito.length === 0) {
+                contenedorItems.innerHTML = '<p class="text-muted text-center m-3">El carrito está vacío.</p>';
+                totalCarrito.textContent = '$0';
+                return;
+            }
+
+            // Dibujar productos en el Offcanvas
+            let sumaTotal = 0;
+            carrito.forEach(item => {
+                const subtotal = item.precio * item.cantidad;
+                sumaTotal += subtotal;
+
+                contenedorItems.innerHTML += `
+                    <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                        <div>
+                            <h6 class="mb-0 fw-bold">${item.nombre}</h6>
+                            <small class="text-muted">${item.cantidad} x $${item.precio}</small>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fw-bold text-primary">$${subtotal}</span>
+                            <button class="btn btn-sm btn-outline-danger border-0" onclick="eliminarDelCarrito(${item.id})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            totalCarrito.textContent = `$${sumaTotal}`;
+        }
+
+        // 5. Validación de formulario y envío a WhatsApp con el detalle del carrito
+        formulario.addEventListener('submit', event => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (!formulario.checkValidity()) {
+                formulario.classList.add('was-validated');
+                return;
+            }
+
+            if (carrito.length === 0) {
+                alert('⚠️ Tu carrito está vacío. Añade algunas empanadas antes de enviar.');
+                return;
+            }
+
+            // Captura de datos del formulario
+            const nombre = document.getElementById('nombre').value;
+            const telefono = document.getElementById('telefono').value;
+            const detallesAdicionales = document.getElementById('pedido-detalles').value;
+
+            // Construcción del mensaje de WhatsApp
+            let mensaje = `*NUEVO PEDIDO - DOÑA CARMEN* 🥟\n\n`;
+            mensaje += `👤 *Cliente:* ${nombre}\n`;
+            mensaje += `📞 *Contacto:* ${telefono}\n\n`;
+            mensaje += `🛒 *Detalle del Pedido:*\n`;
+
+            carrito.forEach(item => {
+                mensaje += `• ${item.cantidad}x ${item.nombre} ($${item.precio} c/u) -> *$${item.precio * item.cantidad}*\n`;
+            });
+
+            const totalFinal = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+            mensaje += `\n💰 *TOTAL A PAGAR:* *$${totalFinal}*\n\n`;
+            
+            if(detallesAdicionales.trim() !== "") {
+                mensaje += `📝 *Aclaraciones:* ${detallesAdicionales}\n`;
+            }
+
+            // Reemplaza este número por el tuyo (con código de país sin el signo +)
+            const numeroWhatsApp = "549261123456"; 
+            
+            // Redirección a WhatsApp Web / App
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+            
+            // Opcional: Limpiar carrito tras pedir
+            carrito = [];
+            actualizarInterfaz();
+            formulario.reset();
+            formulario.classList.remove('was-validated');
+        }, false);
+
+    })();
+</script>
+    <div class="offcanvas offcanvas-end text-dark" tabindex="-1" id="carritoOffcanvas" aria-labelledby="carritoOffcanvasLabel">
+    <div class="offcanvas-header bg-warning">
+        <h5 class="offcanvas-title fw-bold" id="carritoOffcanvasLabel">🛒 Tu Pedido</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+        <div id="carrito-items" class="list-group list-group-flush overflow-auto mb-3">
+            <p class="text-muted text-center m-3">El carrito está vacío.</p>
+        </div>
+        
+        <div class="border-top pt-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="fs-5 fw-bold">Total:</span>
+                <span id="carrito-total" class="fs-4 fw-bold text-primary">$0</span>
+            </div>
+            <a href="#pedido" class="btn btn-warning w-100 fw-bold text-uppercase py-2" data-bs-dismiss="offcanvas">
+                Continuar con los Datos de Envío
+            </a>
+        </div>
+    </div>
+</div>
   </body>
 </html>
