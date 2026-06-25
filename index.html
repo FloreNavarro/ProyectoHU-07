@@ -63,6 +63,7 @@
                   type="button"
                   data-bs-toggle="offcanvas"
                   data-bs-target="#carritoOffcanvas"
+                  aria-controls="carritoOffcanvas"
                 >
                   <i class="bi bi-cart3 fs-5"></i>
                   <span
@@ -106,51 +107,69 @@
 
       <!-- SECCIÓN DE SERVICIOS/CARACTERÍSTICAS: CARDS (SISTEMA DE GRILLAS RESPONSIVE) -->
       <section id="sabores" class="py-5 bg-color">
-       
-          <div class="text-center mb-5">
-            <h2 class="fw-bold text-white">¿Qué nos hace diferentes?</h2>
-            <p class="text-white">Calidad y sabor en cada mordisco</p>
+        <div class="text-center mb-5">
+          <h2 class="fw-bold text-white">¿Qué nos hace diferentes?</h2>
+          <p class="text-white">Calidad y sabor en cada mordisco</p>
+        </div>
+
+        
+
+        <!-- COMPONENTE 2: CARDS -->
+        <div class="row g-4 justify-content-center">
+          <div class="col-12 col-md-6 col-lg-3">
+            <div
+              class="card h-100 shadow-sm border-0 text-center p-3 custom-card"
+            >
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <div class="card-icon mb-3"><i class="bi bi-fire"></i></div>
+                  <h5 class="card-title fw-bold text-dark">Carne Suave</h5>
+                  <p class="card-text text-dark">
+                    Cocinadas en horno de barro con carne cortada a cuchillo.
+                  </p>
+                  <p class="fw-bold text-primary fs-5">$8000 doc.</p>
+                </div>
+                <button
+                  class="btn btn-warning w-100 fw-bold btn-agregar"
+                  data-id="1"
+                  data-nombre="Carne Suave"
+                  data-precio="8000"
+                >
+                  <i class="bi bi-plus-lg"></i> Agregar al carrito
+                </button>
+              </div>
+            </div>
           </div>
 
-          <!-- Sistema de Grillas: 1 col en móvil (col-12), 2 en tablets (col-md-12), 3 en desktop (col-lg-12) -->
-          <div class="row g-4">
-            <!-- Tarjeta 1 -->
-            <div class="col-12 col-md-12 col-lg-12">
-              <!-- COMPONENTE 2: CARDS -->
-              <div class="row g-4 justify-content-center">
-         <div class="col-12 col-md-6 col-lg-3">
-        <div class="card h-100 shadow-sm border-0 text-center p-3 custom-card">
-            <div class="card-body d-flex flex-column justify-content-between">
+          <div class="col-12 col-md-6 col-lg-3">
+            <div
+              class="card h-100 shadow-sm border-0 text-center p-3 custom-card"
+            >
+              <div class="card-body d-flex flex-column justify-content-between">
                 <div>
-                    <div class="card-icon mb-3"><i class="bi bi-fire"></i></div>
-                    <h5 class="card-title fw-bold text-dark">Carne Suave</h5>
-                    <p class="card-text text-dark">Cocinadas en horno de barro con carne cortada a cuchillo.</p>
-                    <p class="fw-bold text-primary fs-5">$8000 doc.</p>
+                  <div class="card-icon mb-3">
+                    <i class="bi bi-heart-fill"></i>
+                  </div>
+                  <h5 class="card-title fw-bold text-dark">Jamón y Queso</h5>
+                  <p class="card-text text-dark">
+                    Mucho queso mozzarella de primera calidad y jamón
+                    seleccionado.
+                  </p>
+                  <p class="fw-bold text-primary fs-5">$8000 doc.</p>
                 </div>
-                <button class="btn btn-warning w-100 fw-bold btn-agregar" data-id="1" data-nombre="Carne Suave" data-precio="1200">
-                    <i class="bi bi-plus-lg"></i> Agregar al carrito
+                <button
+                  class="btn btn-warning w-100 fw-bold btn-agregar"
+                  data-id="2"
+                  data-nombre="Jamón y Queso"
+                  data-precio="8000"
+                >
+                  <i class="bi bi-plus-lg"></i> Agregar al carrito
                 </button>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
-
-    <div class="col-12 col-md-6 col-lg-3">
-        <div class="card h-100 shadow-sm border-0 text-center p-3 custom-card">
-            <div class="card-body d-flex flex-column justify-content-between">
-                <div>
-                    <div class="card-icon mb-3"><i class="bi bi-heart-fill"></i></div>
-                    <h5 class="card-title fw-bold text-dark">Jamón y Queso</h5>
-                    <p class="card-text text-dark">Mucho queso mozzarella de primera calidad y jamón seleccionado.</p>
-                    <p class="fw-bold text-primary fs-5">$8000 doc.</p>
-                </div>
-                <button class="btn btn-warning w-100 fw-bold btn-agregar" data-id="2" data-nombre="Jamón y Queso" data-precio="1100">
-                    <i class="bi bi-plus-lg"></i> Agregar al carrito
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-</section>
+      </section>
 
       <!-- SECCIÓN DE CONTACTO: FORMULARIO -->
       <section id="pedido" class="py-5 bg-dark text-white">
@@ -205,7 +224,7 @@
                       >¿Qué te gustaría pedir?</label
                     >
                     <textarea
-                      class="form-control bg-white"
+                      class="form-control bg-white text-black"
                       id="pedido-detalles"
                       rows="4"
                       placeholder="Ej: 1 docena de carne suave, 6 de jamón y queso..."
@@ -238,174 +257,57 @@
       </div>
     </footer>
 
+    <!-- Script de validación nativa de Bootstrap -->
+
+    <div
+      class="offcanvas offcanvas-end text-dark"
+      tabindex="-1"
+      id="carritoOffcanvas"
+      aria-labelledby="carritoOffcanvasLabel"
+    >
+      <div class="offcanvas-header bg-warning">
+        <h5 class="offcanvas-title fw-bold" id="carritoOffcanvasLabel">
+          🛒 Tu Pedido
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column justify-content-between">
+        <div
+          id="carrito-items"
+          class="list-group list-group-flush overflow-auto mb-3"
+        >
+          <p class="text-muted text-center m-3">El carrito está vacío.</p>
+        </div>
+
+        <div class="border-top pt-3">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fs-5 fw-bold">Total:</span>
+            <span id="carrito-total" class="fs-4 fw-bold text-primary">$0</span>
+          </div>
+          <a
+            href="#pedido"
+            class="btn btn-warning w-100 fw-bold text-uppercase py-2"
+            data-bs-dismiss="offcanvas"
+          >
+            Continuar con los Datos de Envío
+          </a>
+        </div>
+      </div>
+    </div>
+
     <!-- Bootstrap JS Bundle CDN -->
+
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bundle.min.js"
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
       crossorigin="anonymous"
     ></script>
 
-    <!-- Script de validación nativa de Bootstrap -->
-    <script>
-    (() => {
-        'use strict'
-
-        // Estado del carrito
-        let carrito = [];
-
-        // Elementos del DOM
-        const contadorCarrito = document.getElementById('carrito-contador');
-        const contenedorItems = document.getElementById('carrito-items');
-        const totalCarrito = document.getElementById('carrito-total');
-        const formulario = document.querySelector('.needs-validation');
-
-        // 1. Escuchar clicks para agregar productos
-        document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('btn-agregar') || e.target.closest('.btn-agregar')) {
-                const boton = e.target.classList.contains('btn-agregar') ? e.target : e.target.closest('.btn-agregar');
-                
-                const producto = {
-                    id: boton.dataset.id,
-                    nombre: boton.dataset.nombre,
-                    precio: parseInt(boton.dataset.precio),
-                    cantidad: 1
-                };
-
-                agregarAlCarrito(producto);
-            }
-        });
-
-        // 2. Función para añadir o incrementar cantidad
-        function agregarAlCarrito(productoNuevo) {
-            const existe = carrito.find(item => item.id === productoNuevo.id);
-
-            if (existe) {
-                existe.cantidad++;
-            } else {
-                carrito.push(productoNuevo);
-            }
-            actualizarInterfaz();
-        }
-
-        // 3. Función para eliminar un producto del carrito
-        window.eliminarDelCarrito = (id) => {
-            carrito = carrito.filter(item => item.id !== id.toString());
-            actualizarInterfaz();
-        };
-
-        // 4. Actualizar la vista del carrito
-        function actualizarInterfaz() {
-            // Actualizar contador del Navbar
-            const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
-            contadorCarrito.textContent = totalItems;
-
-            // Limpiar contenedor
-            contenedorItems.innerHTML = '';
-
-            if (carrito.length === 0) {
-                contenedorItems.innerHTML = '<p class="text-muted text-center m-3">El carrito está vacío.</p>';
-                totalCarrito.textContent = '$0';
-                return;
-            }
-
-            // Dibujar productos en el Offcanvas
-            let sumaTotal = 0;
-            carrito.forEach(item => {
-                const subtotal = item.precio * item.cantidad;
-                sumaTotal += subtotal;
-
-                contenedorItems.innerHTML += `
-                    <div class="list-group-item d-flex justify-content-between align-items-center py-3">
-                        <div>
-                            <h6 class="mb-0 fw-bold">${item.nombre}</h6>
-                            <small class="text-muted">${item.cantidad} x $${item.precio}</small>
-                        </div>
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="fw-bold text-primary">$${subtotal}</span>
-                            <button class="btn btn-sm btn-outline-danger border-0" onclick="eliminarDelCarrito(${item.id})">
-                                <i class="bi bi-trash"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            });
-
-            totalCarrito.textContent = `$${sumaTotal}`;
-        }
-
-        // 5. Validación de formulario y envío a WhatsApp con el detalle del carrito
-        formulario.addEventListener('submit', event => {
-            event.preventDefault();
-            event.stopPropagation();
-
-            if (!formulario.checkValidity()) {
-                formulario.classList.add('was-validated');
-                return;
-            }
-
-            if (carrito.length === 0) {
-                alert('⚠️ Tu carrito está vacío. Añade algunas empanadas antes de enviar.');
-                return;
-            }
-
-            // Captura de datos del formulario
-            const nombre = document.getElementById('nombre').value;
-            const telefono = document.getElementById('telefono').value;
-            const detallesAdicionales = document.getElementById('pedido-detalles').value;
-
-            // Construcción del mensaje de WhatsApp
-            let mensaje = `*NUEVO PEDIDO - DOÑA CARMEN* 🥟\n\n`;
-            mensaje += `👤 *Cliente:* ${nombre}\n`;
-            mensaje += `📞 *Contacto:* ${telefono}\n\n`;
-            mensaje += `🛒 *Detalle del Pedido:*\n`;
-
-            carrito.forEach(item => {
-                mensaje += `• ${item.cantidad}x ${item.nombre} ($${item.precio} c/u) -> *$${item.precio * item.cantidad}*\n`;
-            });
-
-            const totalFinal = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
-            mensaje += `\n💰 *TOTAL A PAGAR:* *$${totalFinal}*\n\n`;
-            
-            if(detallesAdicionales.trim() !== "") {
-                mensaje += `📝 *Aclaraciones:* ${detallesAdicionales}\n`;
-            }
-
-            // Reemplaza este número por el tuyo (con código de país sin el signo +)
-            const numeroWhatsApp = "542603837315"; 
-            
-            // Redirección a WhatsApp Web / App
-            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
-            window.open(url, '_blank');
-            
-            // Opcional: Limpiar carrito tras pedir
-            carrito = [];
-            actualizarInterfaz();
-            formulario.reset();
-            formulario.classList.remove('was-validated');
-        }, false);
-
-    })();
-</script>
-    <div class="offcanvas offcanvas-end text-dark" tabindex="-1" id="carritoOffcanvas" aria-labelledby="carritoOffcanvasLabel">
-    <div class="offcanvas-header bg-warning">
-        <h5 class="offcanvas-title fw-bold" id="carritoOffcanvasLabel">🛒 Tu Pedido</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body d-flex flex-column justify-content-between">
-        <div id="carrito-items" class="list-group list-group-flush overflow-auto mb-3">
-            <p class="text-muted text-center m-3">El carrito está vacío.</p>
-        </div>
-        
-        <div class="border-top pt-3">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="fs-5 fw-bold">Total:</span>
-                <span id="carrito-total" class="fs-4 fw-bold text-primary">$0</span>
-            </div>
-            <a href="#pedido" class="btn btn-warning w-100 fw-bold text-uppercase py-2" data-bs-dismiss="offcanvas">
-                Continuar con los Datos de Envío
-            </a>
-        </div>
-    </div>
-</div>
+    <script src="./js/carrito.js"></script>
   </body>
 </html>
